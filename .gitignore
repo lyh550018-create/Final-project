@@ -1,0 +1,4 @@
+openclip.npz
+data.csv
+__pycache__/
+*.pyc
