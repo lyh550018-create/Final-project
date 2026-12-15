@@ -65,10 +65,10 @@ class CLIP:
             # -log(p_correct) = log(sum(exp(shifted))) - shifted[i,i].
             row_losses = [math.log(float(row_sums[i])) - float(shifted[i, i]) for i in range(shifted.shape[0])]
             # Step 8: Average row losses for this retrieval direction. [TODO-09]
-            losses.append(np.mean(row_losses))
+            losses.append(float(np.mean(row_losses)))
 
         # Step 9: Average the two directions and return a Python scalar. [TODO-09]
-        return np.mean(losses)
+        return float(np.mean(losses))
 
     def rank(self, scores):
         """Provided: Rank candidates using Python's stable basic list sorting."""

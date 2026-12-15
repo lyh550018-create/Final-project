@@ -9,7 +9,7 @@
 - `clip.py`：余弦相似度矩阵（TODO-08）与对称对比损失（TODO-09），以及排序工具
 - `preprocess_image.py`、`preprocess_text.py`：PIL 预处理与原版 BPE 分词（课程提供）
 - `test.py`：参考值校验与交互式检索入口（课程提供）
-- `demo_data/`：10 组精选图文对、教师参考特征 `reference.npz`、案例清单与重建脚本
+- `demo_data/`：10 组精选图文对、教师参考特征 `reference.npz`、案例清单 `cases.json`，以及课程原重建脚本 `rebuild.py`（其还原流程需 `demo_data/data.csv` 与教师端特征文件，未随学生材料发放，本仓库直接使用已恢复好的演示数据）
 - `LAB_README.md`：课程原始实验说明（保留备查）
 
 ## 运行方法
@@ -20,7 +20,7 @@
 pip install numpy pillow
 ```
 
-课程提供的模型权重 `openclip.npz`（585 MB）与两万条记录的 `data.csv`（23 MB）体积较大，未随仓库分发；运行前把它们放到本目录（与 `test.py` 同级）。
+课程提供的模型权重 `openclip.npz`（585 MB）体积较大，未随仓库分发；运行前把它放到本目录（与 `test.py` 同级）。随材料发放的两万条记录 `data.csv`（23 MB）只有课程原脚本 `rebuild.py` 会读，本仓库的代码不依赖它，放在根目录备查即可。
 
 ```powershell
 python test.py --check
@@ -29,7 +29,7 @@ python test.py --text "a person riding a bicycle"
 python test.py --image "C:\path\to\photo.jpg"
 ```
 
-`--check` 会与教师 FP32 参考逐值比对（rtol=5e-4、atol=5e-5），并跑 10 个精选检索案例；`--full-gallery` 的两万候选模式还需要课程的教师特征文件，仓库不含。
+`--check` 会与教师 FP32 参考逐值比对（rtol=5e-4、atol=5e-5），并跑 10 个精选检索案例；`--full-gallery` 的两万候选模式还需要上级目录的 `datasets/sources.csv` 与教师端的 `openclip_teacher/runs/current/gallery.npz`，仓库不含。
 
 ## 实现要点
 
